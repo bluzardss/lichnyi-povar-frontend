@@ -152,8 +152,8 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({ onImageReady }) => {
           <span className="text-5xl animate-bounce" style={{ animationDuration: '2s', animationIterationCount: 'infinite' }}>
             📸
           </span>
-          <p className="text-text-dim text-sm font-medium">Нет выбранного фото 🖥️</p>
-          <p className="text-text-dim text-xs opacity-60">Нажми кнопку выше, чтобы добавить фото 📁</p>
+          <p className="text-gray-600 dark:text-gray-400 text-sm font-medium">Нет выбранного фото 🖥️</p>
+          <p className="text-gray-500 dark:text-gray-500 text-xs">Нажми кнопку выше, чтобы добавить фото 📁</p>
         </div>
       )}
     </div>

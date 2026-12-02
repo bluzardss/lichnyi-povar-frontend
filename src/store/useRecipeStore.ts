@@ -5,9 +5,10 @@ import { apiClient } from '../api/client'
 // Force clear old corrupted cache on load
 try {
   localStorage.removeItem('saved_recipes')
+  localStorage.removeItem('saved_recipes_v2')
 } catch {}
 
-const STORAGE_KEY = 'saved_recipes_v2'
+const STORAGE_KEY = 'saved_recipes_v3'
 const MAX_STORED_RECIPES = 10
 
 const loadFromStorage = (): RecipeWithId[] => {
