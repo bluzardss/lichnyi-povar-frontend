@@ -81,6 +81,9 @@ export const useRecipeStore = create<RecipeState>((set, get) => ({
       formData.append('servings', '2')
       formData.append('cuisine', 'Любая')
       formData.append('preferences', 'Никаких')
+      
+      console.log("Отправляем запрос на:", apiClient.defaults.baseURL + '/api/recipes/analyze-dish');
+      
       const response = await apiClient.post<RecipeWithId>('/api/recipes/analyze-dish', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       })
@@ -94,6 +97,7 @@ export const useRecipeStore = create<RecipeState>((set, get) => ({
       saveToStorage(updated)
       set({ history: updated })
     } catch (err: any) {
+      console.log("Ошибка запроса:", err);
       set({ error: err.response?.data?.error || err.message || 'Неизвестная ошибка', isLoading: false })
     }
   },

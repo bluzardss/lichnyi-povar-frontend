@@ -68,7 +68,10 @@ html {
 
 body {
   @apply bg-background-classic text-text font-sans antialiased;
-  background: linear-gradient(180deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  background-image: url('/bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
