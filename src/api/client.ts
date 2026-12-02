@@ -2,6 +2,7 @@ import axios from 'axios';
 
 export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
+  timeout: 120000, // 120 секунд (2 минуты) для ожидания холодного старта Render + LLM
   headers: {
     'Content-Type': 'application/json',
   },
