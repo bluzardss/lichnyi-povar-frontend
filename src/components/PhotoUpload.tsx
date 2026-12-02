@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useTelegram } from '../telegram/useTelegram';
+import { FaCamera, FaImage, FaTimes, FaUpload } from 'react-icons/fa';
 
 interface PhotoUploadProps {
   onImageReady: (imageFile: File) => void;
@@ -74,40 +75,26 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({ onImageReady }) => {
 
   return (
     <div className="space-y-4">
-      {/* Two Win95-style buttons */}
+      {/* Two Win95-style buttons with FontAwesome icons */}
       <div className="flex flex-col sm:flex-row sm:space-x-3">
-        {/* Camera button - Win95 raised */}
+        {/* Camera button - Win7 style */}
         <button
           onClick={handleTakePhoto}
-          className="win95-raised flex-1 group flex flex-col items-center gap-3 px-6 py-5 rounded-button
-            transition-all duration-150 hover:bg-white/30 active:scale-[0.98]"
-          style={{ 
-            borderColor: '#FFF #808080 #808080 #FFF',
-            background: 'linear-gradient(180deg, #E0E0E0, #C0C0C0)',
-            color: '#000'
-          }}
+          className="icon-win7 flex-1 group flex flex-col items-center gap-3 px-6 py-5 rounded-button
+            transition-all duration-150 hover-lift active:press-scale"
         >
-          <span className="text-4xl animate-bounce" style={{ animationDuration: '2s', animationIterationCount: 'infinite' }}>
-            📷
-          </span>
-          <span className="text-sm font-bold">Сфотографировать продукты 🖥️</span>
+          <FaCamera className="text-3xl animate-bounce" style={{ animationDuration: '2s', animationIterationCount: 'infinite' }} />
+          <span className="text-sm font-bold">Сфотографировать продукты</span>
         </button>
 
-        {/* Gallery button - Win95 raised */}
+        {/* Gallery button - Win7 style */}
         <button
           onClick={handleUploadPhoto}
-          className="win95-raised flex-1 group flex flex-col items-center gap-3 px-6 py-5 rounded-button
-            transition-all duration-150 hover:bg-white/30 active:scale-[0.98]"
-          style={{ 
-            borderColor: '#FFF #808080 #808080 #FFF',
-            background: 'linear-gradient(180deg, #E0E0E0, #C0C0C0)',
-            color: '#000'
-          }}
+          className="icon-win7 flex-1 group flex flex-col items-center gap-3 px-6 py-5 rounded-button
+            transition-all duration-150 hover-lift active:press-scale"
         >
-          <span className="text-4xl animate-bounce" style={{ animationDuration: '2s', animationIterationCount: 'infinite', animationDelay: '0.3s' }}>
-            🖼️
-          </span>
-          <span className="text-sm font-bold">Загрузить из галереи 📁</span>
+          <FaImage className="text-3xl animate-bounce" style={{ animationDuration: '2s', animationIterationCount: 'infinite', animationDelay: '0.3s' }} />
+          <span className="text-sm font-bold">Загрузить из галереи</span>
         </button>
       </div>
 
@@ -131,17 +118,9 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({ onImageReady }) => {
           />
           <button
             onClick={handleRemoveImage}
-            className="absolute top-3 right-3 w-10 h-10 rounded-button win95-raised flex items-center justify-center transition-all duration-150 hover:bg-white/50 active:scale-90"
-            style={{ 
-              borderColor: '#FFF #808080 #808080 #FFF',
-              background: 'linear-gradient(180deg, #E0E0E0, #C0C0C0)',
-              color: '#000',
-              fontSize: '18px',
-              fontWeight: 'bold',
-              lineHeight: 1
-            }}
+            className="absolute top-3 right-3 icon-win7 flex items-center justify-center transition-all duration-150 hover-lift active:press-scale"
           >
-            ✕
+            <FaTimes className="text-xl" />
           </button>
         </div>
       )}
@@ -149,11 +128,9 @@ export const PhotoUpload: React.FC<PhotoUploadProps> = ({ onImageReady }) => {
       {/* Placeholder when no image */}
       {!imageUrl && (
         <div className="h-56 glass rounded-card flex flex-col items-center justify-center gap-3 border border-border animate-slide-up">
-          <span className="text-5xl animate-bounce" style={{ animationDuration: '2s', animationIterationCount: 'infinite' }}>
-            📸
-          </span>
-          <p className="text-gray-600 dark:text-gray-400 text-sm font-medium">Нет выбранного фото 🖥️</p>
-          <p className="text-gray-500 dark:text-gray-500 text-xs">Нажми кнопку выше, чтобы добавить фото 📁</p>
+          <FaCamera className="text-5xl animate-bounce text-white/60" style={{ animationDuration: '2s', animationIterationCount: 'infinite' }} />
+          <p className="text-gray-600 dark:text-gray-400 text-sm font-medium">Нет выбранного фото</p>
+          <p className="text-gray-500 dark:text-gray-500 text-xs">Нажми кнопку выше, чтобы добавить фото</p>
         </div>
       )}
     </div>
