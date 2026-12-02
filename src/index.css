@@ -77,6 +77,19 @@ body {
   position: relative;
 }
 
+/* Semi-transparent overlay for text readability over bg.jpg */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 51, 153, 0.6) 0%, rgba(0, 30, 90, 0.7) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 /* Subtle noise texture overlay for Frutiger Aero feel */
 body::before {
   content: '';
@@ -91,261 +104,214 @@ body::before {
   z-index: 9999;
 }
 
-/* Custom scrollbar - Windows style */
-::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(0, 51, 153, 0.3);
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #3399FF, #0066CC);
-  border: 1px solid rgba(0, 0, 0, 0.3);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #44AAFF, #0077DD);
-}
-
-::-webkit-scrollbar-corner {
-  background: rgba(0, 51, 153, 0.3);
-}
-
-/* Selection */
-::selection {
-  background: rgba(0, 120, 215, 0.5);
-  color: #FFFFFF;
-}
-
-/* Focus visible */
-*:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px #003399, 0 0 0 4px #3399FF;
+/* Main content should be above overlay */
+main, header, .container-main {
+  position: relative;
+  z-index: 1;
 }
 
 /* ============================================
-   Aero Glass Components
+   Windows 7 Aero Glass Window Header Styles
    ============================================ */
 
-.glass {
-  @apply bg-surface/50 backdrop-blur-glass border border-border;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+.window-header {
+  @apply bg-gradient-to-b from-[#0054A6] to-[#003E8A] text-white px-4 py-3
+         border-b border-white/30 shadow-[0_1px_0_rgba(255,255,255,0.2)]_inset
+         rounded-t-card font-semibold text-base;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 1px 0 rgba(0,0,0,0.1);
 }
 
-.glass-elevated {
-  @apply bg-surface-elevated/60 backdrop-blur-strong border border-border;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+.window-header-icon {
+  @apply w-5 h-5 mr-2 text-white/90 drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)];
 }
 
-.glass-strong {
-  @apply bg-white/30 backdrop-blur-strong border border-border-highlight;
+/* ============================================
+   60 FPS Animation Optimizations
+   ============================================ */
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+  will-change: opacity;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* GPU acceleration for smooth 60fps */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Smooth hover/tap transitions - only transform & opacity for 60fps */
+.hover-lift {
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  will-change: transform, box-shadow;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hover-lift:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Active press for buttons */
+.press-scale {
+  transition: transform 0.05s ease-out;
+}
+
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+/* ============================================
+   Win7 Style Icon Containers
+   ============================================ */
+
+.icon-win7 {
+  @apply inline-flex items-center justify-center w-10 h-10 rounded-lg
+         bg-gradient-to-br from-white/30 to-white/10
+         border border-white/30 shadow-[0_2px_4px_rgba(0,0,0,0.2)]
+         text-white text-xl;
   box-shadow: 
-    0 8px 24px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    0 2px 4px rgba(0,0,0,0.2),
+    0 0 0 1px rgba(255,255,255,0.1);
+  transition: all 0.15s ease-out;
+  will-change: transform, box-shadow;
 }
 
-/* Aero highlight - top border glow */
-.glass::before,
-.glass-elevated::before,
-.glass-strong::before {
+.icon-win7:hover {
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    0 4px 8px rgba(0,0,0,0.25),
+    0 0 0 1px rgba(255,255,255,0.15);
+}
+
+.icon-win7:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ============================================
+   Aero Glass Card with Window Header
+   ============================================ */
+
+.card-win7 {
+  @apply rounded-card overflow-hidden bg-white/15 backdrop-blur-xl
+         border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+  position: relative;
+}
+
+.card-win7::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-highlight), transparent);
-  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
   pointer-events: none;
 }
 
+.card-win7-body {
+  @apply p-6;
+}
+
 /* ============================================
-   Buttons - Glossy Windows 7 Style
+   Button - Glossy Win7 Style with Icons
    ============================================ */
 
-.btn-glass {
-  @apply relative px-6 py-3 rounded-button font-semibold text-white
-         bg-gradient-to-b from-button-gradientStart to-button-gradientEnd
-         border border-border
-         shadow-button-gloss transition-all duration-150
+.btn-win7 {
+  @apply relative inline-flex items-center justify-center gap-2 px-6 py-3
+         rounded-lg font-semibold text-white text-base
+         border border-white/30
+         bg-gradient-to-b from-[#4AA3FF] to-[#0066CC]
+         shadow-[0_2px_8px_rgba(0,0,0,0.3)]
+         transition-all duration-150 ease-out
          disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 
+    inset 0 1px 0 rgba(255,255,255,0.4),
+    0 2px 8px rgba(0,0,0,0.3),
+    0 0 0 1px rgba(255,255,255,0.1);
+  will-change: transform, box-shadow;
 }
 
-.btn-glass:hover {
-  @apply shadow-glass-hover;
-  background: linear-gradient(180deg, #44AAFF, #0077DD);
+.btn-win7:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5AB3FF, #0077DD);
+  box-shadow: 
+    inset 0 1px 0 rgba(255,255,255,0.5),
+    0 4px 16px rgba(0,0,0,0.35),
+    0 0 0 1px rgba(255,255,255,0.15);
+  transform: translateY(-1px);
 }
 
-.btn-glass:active {
-  @apply shadow-button-pressed;
-  background: linear-gradient(180deg, var(--btn-pressed-start), var(--btn-pressed-end));
-  transform: translateY(1px);
+.btn-win7:active:not(:disabled) {
+  background: linear-gradient(180deg, #0055AA, #004488);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+  transform: translateY(0) scale(0.99);
 }
 
-.btn-glass-secondary {
-  @apply relative px-6 py-3 rounded-button font-semibold text-white
-         bg-surface-elevated/50 backdrop-blur-glass border border-border-subtle
-         shadow-glass transition-all duration-150
-         disabled:opacity-50 disabled:cursor-not-allowed;
-}
-
-.btn-glass-secondary:hover {
-  @apply bg-surface-hover border-border shadow-glass-hover;
-}
-
-.btn-glass-secondary:active {
-  @apply shadow-button-pressed;
-  transform: translateY(1px);
+.btn-win7-icon {
+  @apply w-5 h-5 text-white/95 drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)];
 }
 
 /* ============================================
-   Cards - Aero Glass Panels
+   Input - Win95 Style with Inset Shadow
    ============================================ */
 
-.card-glass {
-  @apply glass rounded-card p-6 transition-all duration-200;
-  position: relative;
-}
-
-.card-glass:hover {
-  @apply glass-elevated;
-}
-
-.card-glass-elevated {
-  @apply glass-elevated rounded-card p-6 transition-all duration-200;
-  position: relative;
-}
-
-/* ============================================
-   Inputs - Windows 95/98 Style with Inset Shadows
-   ============================================ */
-
-.input-glass {
-  @apply w-full px-4 py-3 rounded-input text-text placeholder-text-dim
-         bg-input-bg border-2
-         border-l-[var(--input-border-highlight)] border-t-[var(--input-border-highlight)]
-         border-r-[var(--input-border)] border-b-[var(--input-border)]
-         focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent
-         transition-all duration-150
-         shadow-input-inset;
+.input-win7 {
+  @apply w-full px-4 py-3 rounded-lg text-white placeholder-white/50
+         bg-white/10 border-2
+         border-l-white/40 border-t-white/40 border-r-white/20 border-b-white/10
+         focus:outline-none focus:ring-2 focus:ring-white/50 focus:border-white/60
+         transition-all duration-150 ease-out
+         shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)];
   background-image: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(0,0,0,0.05) 100%);
 }
 
-.input-glass::placeholder {
-  @apply text-text-dim;
+.input-win7::placeholder {
+  @apply text-white/40;
 }
 
-.input-glass:focus {
-  @apply bg-white/25 border-accent;
+.input-win7:focus {
+  @apply bg-white/20 border-white/60;
   box-shadow: 
-    inset 0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 2px 4px rgba(0,0,0,0.2),
     0 0 0 2px rgba(0, 120, 215, 0.3),
-    0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-/* ============================================
-   Typography - Segoe UI / Tahoma
-   ============================================ */
-
-.text-display {
-  @apply font-display font-bold tracking-tight text-text;
-}
-
-.text-headline {
-  @apply font-display font-semibold tracking-tight text-text;
-}
-
-.text-body {
-  @apply text-text leading-relaxed;
-}
-
-.text-muted {
-  @apply text-text-muted;
-}
-
-.text-dim {
-  @apply text-text-dim;
-}
-
-/* ============================================
-   Animations
-   ============================================ */
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 10px rgba(0, 120, 215, 0.4); }
-  50% { box-shadow: 0 0 20px rgba(0, 120, 215, 0.6); }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-/* ============================================
-   Utility Classes
-   ============================================ */
-
-.container-main {
-  @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-.section-spacing {
-  @apply py-8 sm:py-12 lg:py-16;
-}
-
-/* Safe area insets for mobile */
-.safe-top {
-  padding-top: env(safe-area-inset-top);
-}
-
-.safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-.safe-left {
-  padding-left: env(safe-area-inset-left);
-}
-
-.safe-right {
-  padding-right: env(safe-area-inset-right);
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ============================================
-   Win95/98 Style Inset Elements
-   ============================================ */
-
-.win95-inset {
-  @apply shadow-win95-inset;
-  border: 2px solid;
-  border-color: #FFFFFF #808080 #808080 #FFFFFF;
-}
-
-.win95-raised {
-  border: 2px solid;
-  border-color: #FFFFFF #FFFFFF #808080 #808080;
-  background: #C0C0C0;
-}
-
-/* Classic Windows 7 taskbar-style */
-.taskbar-style {
-  @apply bg-white/20 backdrop-blur-glass border-t border-border-highlight;
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    0 1px 0 rgba(255,255,255,0.1);
 }
