@@ -239,6 +239,28 @@ const MainPage: React.FC = () => {
   const { currentRecipe, history, isLoading, error, analyzeDish, fetchHistory } = useRecipeStore();
   const navigate = useNavigate();
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [backendReady, setBackendReady] = useState(false);
+
+  // Ping backend on page load to wake up Render
+  useEffect(() => {
+    const pingBackend = async () => {
+      try {
+        const response = await fetch('https://lichnyi-povar-backend.onrender.com/health', {
+          method: 'GET',
+          mode: 'cors',
+        });
+        if (response.ok) {
+          setBackendReady(true);
+          console.log('[Ping] Backend is ready');
+        } else {
+          console.warn('[Ping] Backend responded with:', response.status);
+        }
+      } catch (err) {
+        console.warn('[Ping] Backend ping failed:', err);
+      }
+    };
+    pingBackend();
+  }, []);
 
   useEffect(() => { fetchHistory(); }, [fetchHistory]);
 
